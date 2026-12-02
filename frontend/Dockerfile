@@ -14,7 +14,8 @@ COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 # Nota: en Angular 17+ el output suele ir a dist/<nombre-proyecto>/browser
 # Si tu build genera directamente en dist/<nombre-proyecto>, ajusta la ruta
-COPY --from=build /app/dist/ /usr/share/nginx/html/
+# Si Angular 19 genera en dist/clinica-web/browser:
+COPY --from=build /app/dist/clinica-web/browser/ /usr/share/nginx/html/
 
 EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]

@@ -1,6 +1,6 @@
-import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-export const API='http://localhost:8080/api';
+import { Injectable, inject } from '@angular/core';
+export const API = '/api';
 export interface Registro {id:number; [key:string]: string|number|undefined}
 export function errorMensaje(e:unknown):string {
  if(e instanceof HttpErrorResponse){if(e.status===0)return 'No se pudo conectar con el servidor. Revisa Spring Boot y MySQL.';const campos=e.error?.campos;if(campos)return e.error.mensaje+' '+Object.entries(campos).map(([k,v])=>`${k}: ${v}`).join(' · ');return e.error?.mensaje || `Error del servidor (${e.status}).`;}
