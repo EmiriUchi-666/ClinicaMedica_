@@ -1,0 +1,180 @@
+<section class="page-heading">
+  <div>
+    <span class="eyebrow">
+      GESTIÓN CLÍNICA /
+      {{config.title.toUpperCase()}}
+    </span>
+    <h1>
+      {{config.title}}
+    </h1>
+    <p>
+      {{config.description}}
+    </p>
+  </div>
+  @if(canWrite){
+    <button class="btn primary" (click)="abrir()" [disabled]="busy">
+      ＋ Nuevo
+      {{config.singular}}
+    </button>
+  }
+  @else{
+    <span class="pill">
+      Solo lectura
+    </span>
+  }
+</section>
+@if(modulo==='formulas'){
+  <div class="notice">
+    Registro de preparaciones magistrales. Su uso debe ser supervisado por un profesional autorizado.
+  </div>
+}
+@if(modulo==='citas'){
+  <div class="notice">
+    Agenda en horario de Perú · Turnos de 30 minutos · No se permiten horarios duplicados.
+  </div>
+}
+@if(error){
+  <div class="alert error" role="alert">
+    {{error}}
+  </div>
+}
+@if(success){
+  <div class="alert success" role="status">
+    {{success}}
+    <button (click)="success=''" aria-label="Cerrar mensaje">
+      ✕
+    </button>
+  </div>
+}
+<section class="panel table-panel">
+  <div class="table-toolbar">
+    <div>
+      <h2>
+        Registros
+      </h2>
+      <p>
+        {{visibles.length}}
+        resultados
+      </p>
+    </div>
+    <form class="search" (ngSubmit)="cargar()">
+      <input name="buscar" [(ngModel)]="query" placeholder="Buscar registros…" aria-label="Buscar registros">
+      <button class="btn secondary">
+        Buscar
+      </button>
+      @if(query){
+        <button type="button" class="btn ghost" (click)="query='';cargar()">
+          Limpiar
+        </button>
+      }
+    </form>
+    @if(modulo==='citas'){
+      <select [(ngModel)]="filtroEstado" aria-label="Filtrar por estado">
+        <option value="">
+          Todos los estados
+        </option>
+        <option>
+          PROGRAMADA
+        </option>
+        <option>
+          ATENDIDA
+        </option>
+        <option>
+          CANCELADA
+        </option>
+      </select>
+    }
+  </div>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>
+            #
+          </th>
+          @for(c of config.columns;track c.key){
+            <th>
+              {{c.label}}
+            </th>
+          }
+          @if(canWrite){
+            <th>
+              Acciones
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for(r of visibles;track r.id){
+          <tr>
+            <td class="muted">
+              {{r.id}}
+            </td>
+            @for(c of config.columns;track c.key){
+              <td>
+                @if(c.key==='estado'){
+                  <span class="state" [class]="'state '+r['estado']">
+                    {{r['estado']}}
+                  </span>
+                }
+                @else{
+                  <span class="cell-value" [title]="''+valor(r,c.key)">
+                    {{valor(r,c.key)}}
+                  </span>
+                }
+              </td>
+            }
+            @if(canWrite){
+              <td>
+                <div class="row-actions">
+                  @if(modulo!=='citas'||r['estado']==='PROGRAMADA'){
+                    <button class="btn tiny" [disabled]="busy" (click)="abrir(r)">
+                      Editar
+                    </button>
+                  }
+                  @if(modulo==='citas'&&r['estado']==='PROGRAMADA'){
+                    <button class="btn tiny" [disabled]="busy" (click)="estado(r,'ATENDIDA')">
+                      Atender
+                    </button>
+                    <button class="btn tiny" [disabled]="busy" (click)="estado(r,'CANCELADA')">
+                      Cancelar
+                    </button>
+                  }
+                  <button class="btn tiny danger" [disabled]="busy" (click)="eliminar(r)">
+                    Eliminar
+                  </button>
+                </div>
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  @if(loading){
+    <div class="empty">
+      <span>
+        ◌
+      </span>
+      <strong>
+        Cargando registros…
+      </strong>
+    </div>
+  }
+  @else if(visibles.length===0){
+    <div class="empty">
+      <span>
+        {{config.icon}}
+      </span>
+      <strong>
+        No se encontraron registros
+      </strong>
+      <p>
+        {{canWrite?'Agrega un registro o cambia tu búsqueda.':'No hay registros disponibles.'}}
+      </p>
+    </div>
+  }
+</section>
+@if(modal){
+  <app-formulario [config]="config" [registro]="editando" [pacientes]="pacientes" [medicos]="medicos" [busy]="busy" [error]="formError" (guardar)="guardar($event)" (cerrar)="cerrar()" />
+}

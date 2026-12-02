@@ -1,0 +1,63 @@
+<div class="shell">
+  <aside class="sidebar" [class.open]="menu">
+    <a class="brand" routerLink="/dashboard">
+      <span class="brand-icon">
+        +
+      </span>
+      <span>
+        medinova
+        <small>
+          GESTIÓN CLÍNICA
+        </small>
+      </span>
+    </a>
+    <p class="nav-label">
+      ESPACIO DE TRABAJO
+    </p>
+    <nav>
+      @for(link of links;track link.path){
+        @if(visible(link.path)){
+          <a [routerLink]="'/'+link.path" routerLinkActive="active" (click)="menu=false">
+            <span class="nav-icon">
+              {{link.icon}}
+            </span>
+            {{link.text}}
+          </a>
+        }
+      }
+    </nav>
+  </aside>
+  <main class="workspace">
+    <header class="topbar">
+      <button class="mobile-toggle" aria-label="Abrir menú" (click)="menu=!menu">
+        ☰
+      </button>
+      <div class="crumb">
+        Medinova
+        <span>
+          /
+        </span>
+        Panel de gestión
+      </div>
+      <div class="account">
+        <span class="avatar">
+          {{auth.sesion()?.username?.slice(0,1)?.toUpperCase()}}
+        </span>
+        <div class="account-text">
+          <strong>
+            {{auth.sesion()?.username}}
+          </strong>
+          <small>
+            {{auth.sesion()?.rol}}
+          </small>
+        </div>
+        <button class="btn ghost" (click)="auth.logout()">
+          Salir
+        </button>
+      </div>
+    </header>
+    <div class="content">
+      <router-outlet />
+    </div>
+  </main>
+</div>

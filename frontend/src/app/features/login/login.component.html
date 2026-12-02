@@ -1,0 +1,89 @@
+<div class="login-page">
+  <section class="login-hero">
+    <div class="brand">
+      <span class="brand-icon">
+        +
+      </span>
+      <span>
+        medinova
+        <small>
+          GESTIÓN CLÍNICA
+        </small>
+      </span>
+    </div>
+    <div class="hero-copy">
+      <span class="eyebrow">
+        SISTEMA DE GESTIÓN CLÍNICA
+      </span>
+      <h1>
+        Organiza la atención de tu clínica.
+      </h1>
+      <p>
+        Administra pacientes, médicos, citas y fórmulas magistrales desde un mismo lugar.
+      </p>
+      <div class="hero-pills">
+        <span>
+          01 / Pacientes
+        </span>
+        <span>
+          02 / Consultas
+        </span>
+        <span>
+          03 / Fórmulas
+        </span>
+      </div>
+    </div>
+    <small>
+      MEDINOVA • GESTIÓN CLÍNICA
+    </small>
+  </section>
+  <section class="login-side">
+    <div class="login-card">
+      <div class="login-mark">
+        +
+      </div>
+      <span class="eyebrow">
+        ACCESO SEGURO
+      </span>
+      <h2>
+        Bienvenido de nuevo
+      </h2>
+      <p>
+        Ingresa con tu cuenta para acceder al sistema.
+      </p>
+      <form [formGroup]="form" (ngSubmit)="entrar()">
+        <label for="username">
+          Usuario
+        </label>
+        <input id="username" autocomplete="username" formControlName="username" placeholder="Escribe tu usuario">
+        @if(form.controls.username.touched&&form.controls.username.invalid){
+          <small class="field-error">
+            Ingresa un usuario válido.
+          </small>
+        }
+        <label for="password">
+          Contraseña
+        </label>
+        <div class="password-wrap">
+          <input id="password" [type]="show?'text':'password'" autocomplete="current-password" formControlName="password" placeholder="Escribe tu contraseña">
+          <button type="button" (click)="show=!show">
+            {{show?'Ocultar':'Ver'}}
+          </button>
+        </div>
+        @if(form.controls.password.touched&&form.controls.password.invalid){
+          <small class="field-error">
+            Ingresa tu contraseña.
+          </small>
+        }
+        @if(error){
+          <div class="alert error" role="alert">
+            {{error}}
+          </div>
+        }
+        <button class="btn primary login-submit" [disabled]="busy">
+          {{busy?'Ingresando…':'Iniciar sesión →'}}
+        </button>
+      </form>
+    </div>
+  </section>
+</div>
